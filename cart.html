@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panier - EA_SPORT</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+<body class="cart-page">
+  <header class="simple-header dark">
+    <div class="container flexitem" style="justify-content: space-between; gap: 1rem;">
+      <a class="logo" href="index.html"><span class="circle"></span>.store</a>
+      <nav>
+        <ul class="flexitem second-links" style="gap: 1rem;">
+          <li><a href="index.html">Maison</a></li>
+          <li><a href="catalog.html">Catalogue</a></li>
+        </ul>
+      </nav>
+      <ul class="flexitem main-links" style="gap: 1rem;">
+        <li><a href="login.html">Se connecter</a></li>
+        <li><a href="user.html">Créer un compte</a></li>
+        <li><a href="user.html">Mon Compte</a></li>
+        <li><a href="#">Suivi Des Commandes</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="cart-container">
+    <h1>Votre Panier</h1>
+    <div class="cart-content" data-cart-page-rows></div>
+    <div class="cart-summary">
+      <div class="line"><span>Total articles</span><strong data-cart-page-count>0</strong></div>
+      <div class="line"><span>Livraison</span>
+        <strong>
+          <select data-delivery-select>
+            <option value="pickup">Retrait magasin (0 CFA)</option>
+            <option value="standard">Standard (1500 CFA)</option>
+            <option value="express">Express (3500 CFA)</option>
+          </select>
+        </strong>
+      </div>
+      <div class="line"><span>Sous-total</span><strong class="cart-total">0.00 CFA</strong></div>
+      <div class="line"><span>TVA (18%)</span><strong data-cart-page-tva>0.00 CFA</strong></div>
+      <div class="line"><span>Frais</span><strong data-cart-page-fees>0.00 CFA</strong></div>
+      <div class="line grand"><span>Total TTC</span><strong data-cart-page-ttc>0.00 CFA</strong></div>
+      <div class="actions">
+        <a class="btn ghost" href="catalog.html"><i class="ri-arrow-left-line"></i> Continuer mes achats</a>
+        <button class="primary-button btn" data-clear-cart>Vider le panier</button>
+        <button class="primary-button btn" data-checkout>Commander</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

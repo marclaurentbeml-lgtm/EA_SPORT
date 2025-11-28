@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EA Sport</title>
+  <link rel="stylesheet" href="style.css">
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div id="page" class="site">
+    <header>
+       <div class="header-top mobile-hide">
+        <div class="container">
+            <div class="wrapper flexitem">
+                <div class="left">
+                    <ul class="flexitem main-links">
+                        <li><a href="#">Menu</a></li>
+                        <li><a href="catalog.html">Catalogue</a></li>
+                        <li>
+                          <a href="cart.html" class="iscart">
+                            <div class="icon-large">
+                                <i class="ri-shopping-cart-line"></i>
+                                <div class="fly-item"><span class="item-number">0</span></div>
+                            </div>
+                            <div class="icon-text">
+                                <div class="mini-text">Total</div>
+                                <div class="cart-total">0.00 CFA</div>
+                            </div>
+                          </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="right">
+                    <ul class="flexitem main-links">
+                        <li><a href="user.html">Créer un compte</a></li>
+                        <li><a href="user.html">Mon Compte</a></li>
+                        <li><a href="tracking.html">Suivi Des Commandes</a></li>
+                        <li><a href="about.html" title="À propos de nous" style="display:flex; align-items:center; gap:0.5rem;">
+                          <img src="icons/about_icon.svg" alt="À propos" style="width:20px; height:20px;">
+                          À propos
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+       </div>             
+
+     <!--header-top-->
+     <div class="header-nav">
+        <div class="container">
+            <div class="wrapper flexitem">
+                <a href="#" class="trigger desktop-hide"><span class="i ri-menu-2-line"></span></a>
+                <div class="left flexitem">
+                    <div class="logo"><a href="/"><span class="circle"></span>.store</a></div>
+                    <nav>
+                        <ul class="flexitem second-links">
+                            <li><a href="#">Maison</a></li>
+                            <li><a href="achat.html">Achat</a></li>
+                            <li><a href="football.html">Football</a></li>
+                            <li><a href="basketball.html">Basketball</a></li>
+                            <li><a href="tennis.html">Tennis</a></li>
+                        </ul>
+                    </nav>
+                    <div class="mobile-menu" id="mobileMenu">
+                        <ul>
+                            <li><a href="cart.html"><i class="ri-shopping-cart-2-line"></i> Panier</a></li>
+                            
+                            <li><a href="user.html"><i class="ri-user-add-line"></i> Créer un compte</a></li>
+                            <li><a href="user.html"><i class="ri-user-3-line"></i> Mon Compte</a></li>
+                            <li><a href="catalog.html"><i class="ri-store-2-line"></i> Catalogue</a></li>
+                            <li><a href="tracking.html"><i class="ri-route-line"></i> Suivi Des Commandes</a></li>
+                            <li><a href="about.html" title="À propos de nous" style="display:flex; align-items:center; gap:0.5rem;">
+                              <img src="icons/about_icon.svg" alt="À propos" style="width:20px; height:20px;">
+                              À propos
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+                </div>
+                <div class="right">
+                    <ul class="flexitem secondary-links">
+                        <li><a href="#">
+                            <div class="icon large"><i class="ri-heart-line"></i></div>
+                            <div class="fly-item"><span class="item-number">0</span></div>
+                            <span class="item-number"></span>
+                        </a></li>
+                    </ul>
+                    <div class="selectors">
+                        <select data-select-currency>
+                            <option value="CFA">CFA</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                        </select>
+                        <select data-select-lang>
+                            <option value="fr">Français</option>
+                            <option value="en">English</option>
+                        </select>
+                        <div class="calc">
+                          <input type="number" inputmode="numeric" min="0" step="1" placeholder="Montant CFA" data-calc-cfa>
+                          <span class="calc-result" data-calc-result></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </div>
+    </header>
+    <!-- header -->
+    <main>
+      <section class="hero slideshow" data-images="EA_tof/EA_Foot/JH6299_22_model.jpg,EA_tof/EA_Foot/JH7690_22_model.jpg,EA_tof/EA_Foot/JH7742_22_model.jpg,EA_tof/EA_Foot/JH8728_HM1.jpg,EA_tof/EA_Foot/JI1115_22_model.jpg,EA_tof/EA_Foot/JP7458_22_model.jpg,EA_tof/EA_Foot/JS0560_HM1.jpg,EA_tof/EA_Foot/JS0572_HM1.jpg,EA_tof/EA_Foot/JS3106_HM1.jpg,EA_tof/EA_Tenis/asics-gel-1130-009-21196718-main.webp,EA_tof/EA_Tenis/s-l400 (1).webp,EA_tof/EA_Tenis/s-l400 (2).jpg,EA_tof/EA_Tenis/s-l400 (3).jpg,EA_tof/EA_Tenis/s-l960 (2).webp,EA_tof/EA_Tenis/s-l960.webp,EA_tof/EA_baskete/429-best-outdoor-basketball-shoes-16263657-960.webp,EA_tof/EA_baskete/5-best-basketball-shoes-15275028-960.webp,EA_tof/EA_baskete/5-qualities-of-ideal-outdoor-basketball-shoes-21664032-1080.webp,EA_tof/EA_baskete/9-best-cheap-basketball-shoes-001-15275150-1440.webp,EA_tof/EA_baskete/adidas-anthony-edwards-1-low-profile-22663480-250.webp,EA_tof/EA_baskete/adidas-harden-stepback-3-who-should-buy-20601127-250.webp,EA_tof/EA_baskete/new-balance-two-wxy-v-5-outdoor-01-22133223-250.webp,EA_tof/EA_baskete/nike-air-max-impact-4-review-19747135-250.webp,EA_tof/EA_baskete/nike-cosmic-unity-3-review-20020530-250.webp,EA_tof/EA_baskete/nike-giannis-immortality-4-outdoor-01-22136890-250.webp,EA_tof/EA_baskete/puma-all-pro-nitro-buy-21140549-250.webp,EA_tof/EA_baskete/reebok-answer-dmx-review-20851339-main.webp,EA_tof/EA_baskete/reebok-question-mid-p-2-20581025-main.webp,EA_tof/EA_baskete/s-l400.webp">
+        <div class="hero-overlay">
+          <h1 data-i18n="heroTitle">Equipe-toi pour gagner</h1>
+          <a href="catalog.html" class="primary-button btn" data-i18n="heroCta">Voir le catalogue</a>
+        </div>
+      </section>
+    </main>
+     <!-- main -->
+  </div>  
+   <script src="script.js"></script> 
+</body>
+</html>

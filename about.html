@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À propos de nous - EA_SPORT</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+    #names {
+      font-size: 2rem;
+      font-weight: bold;
+      text-align: left;
+      max-width: 80vw;
+      animation: fadeInOut 3s ease forwards;
+      list-style-type: decimal;
+      padding-left: 1.5rem;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(20px); }
+      50% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body>
+  <ol id="names"></ol>
+
+  <script>
+    const names = ["BANEN MBAH FLAVY JAEL", "BASSOM SINGA BAPTISA BRYAN", "BALIFOUNE ESSOMBA Marc-Laurent"];
+    const namesContainer = document.getElementById('names');
+    let index = 0;
+
+    function showName() {
+      namesContainer.innerHTML = '';
+      const li = document.createElement('li');
+      li.textContent = names[index];
+      namesContainer.appendChild(li);
+      namesContainer.style.animation = 'none';
+      void namesContainer.offsetWidth; // trigger reflow
+      namesContainer.style.animation = 'fadeInOut 3s ease forwards';
+      index++;
+      if (index >= names.length) {
+        clearInterval(intervalId);
+        namesContainer.innerHTML = names.map(name => `<li>${name}</li>`).join('');
+        namesContainer.style.opacity = '1';
+        namesContainer.style.animation = 'none';
+      }
+    }
+
+    showName();
+    const intervalId = setInterval(showName, 3000);
+  </script>
+</body>
+</html>

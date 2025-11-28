@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivi des commandes - EA_SPORT</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    .hero-tracking{position:relative;min-height:220px;background:linear-gradient(135deg,rgba(0,0,0,.35),rgba(0,0,0,.35)),url('EA_tof/reebok-question-mid-21555597-main.webp') center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center}
+    .hero-tracking .hero-overlay{padding:2rem 1rem;text-align:center}
+    .hero-tracking h1{font-size:2rem;letter-spacing:.5px}
+    .hero-tracking p{opacity:.9;margin-top:.25rem}
+    .container.narrow{max-width:860px;margin:0 auto}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .card h3{margin:0 0 .75rem 0;font-size:1.1rem}
+    label{font-weight:600}
+    select, input[type=text], input[type=number]{height:42px;border:1px solid #d1d5db;border-radius:8px;padding:0 .75rem;outline:none}
+    select:focus, input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+    .primary-button.btn{min-height:44px;padding:.75rem 1rem;border-radius:10px}
+    .pay-summary{display:flex;flex-wrap:wrap;gap:1rem}
+    .pay-summary .row{display:flex;gap:.5rem;align-items:center}
+  </style>
+</head>
+<body>
+  <header class="simple-header">
+    <div class="container flexitem" style="justify-content: space-between; gap: 1rem;">
+      <a class="logo" href="index.html"><span class="circle"></span>.store</a>
+      <nav>
+        <ul class="flexitem second-links" style="gap: 1rem;">
+          <li><a href="index.html" data-i18n="home">Accueil</a></li>
+          <li><a href="catalog.html" data-i18n="shop">Catalogue</a></li>
+          <li><a href="login.html" data-i18n="login">Se connecter</a></li>
+        </ul>
+      </nav>
+      <div class="selectors">
+        <select data-select-currency>
+          <option value="CFA">CFA</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+        <select data-select-lang>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-tracking">
+    <div class="hero-overlay">
+      <h1>Suivi des commandes</h1>
+      <p>Choisissez votre livraison et votre moyen de paiement</p>
+    </div>
+  </section>
+
+  <main class="container narrow" style="padding: 2rem 1rem;">
+    <h2>Suivi des commandes</h2>
+
+    <section class="card" style="padding:1rem; margin-top:1rem;">
+      <h3>Livraison</h3>
+      <div style="display:grid; gap:.75rem;">
+        <label for="deliverySelect">Type de livraison</label>
+        <select id="deliverySelect">
+          <option value="pickup">Retrait magasin (0 CFA)</option>
+          <option value="standard">Standard (1500 CFA)</option>
+          <option value="express">Express (3500 CFA)</option>
+        </select>
+        <div style="display:flex; gap:1rem; align-items:center;">
+          <span>Tarif:</span>
+          <strong id="deliveryFee">0 CFA</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-content">
+      <h3>Montant & Paiement</h3>
+      <div style="display:grid; gap:.75rem;">
+        <div class="pay-summary">
+          <div class="row"><span>Sous-total panier:</span><strong class="cart-total">0 CFA</strong></div>
+          <div class="row"><span>TVA (18%):</span><strong id="sumTva">0 CFA</strong></div>
+          <div class="row"><span>Frais de livraison:</span><strong id="sumFees">0 CFA</strong></div>
+          <div class="row" style="font-size:1.1rem;"><span>Total TTC:</span><strong id="sumTtc">0 CFA</strong></div>
+        </div>
+      </div>
+      <hr style="margin:1rem 0;">
+      <div class="pay-method">
+        <label>Méthode de paiement</label>
+        <label style="display:flex; gap:.5rem; align-items:center;">
+          <input type="radio" name="payMethod" value="card" checked>
+          <span>Carte bancaire (Visa / Mastercard)</span>
+        </label>
+        <label style="display:flex; gap:.5rem; align-items:center;">
+          <input type="radio" name="payMethod" value="mobile">
+          <span>Opérateur mobile (MTN MoMo / Orange Money)</span>
+        </label>
+        <div id="cardFields" style="display:grid; gap:.5rem; padding:.5rem .75rem; border:1px solid #e5e7eb; border-radius:.5rem; background:#fafafa;">
+          <div style="display:grid; gap:.25rem;">
+            <label for="cardName">Nom sur la carte</label>
+            <input type="text" id="cardName" placeholder="Ex: KOUADIO K." autocomplete="cc-name" required>
+          </div>
+          <div style="display:grid; gap:.25rem;">
+            <label for="cardNumber">Numéro de carte</label>
+            <input type="text" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" autocomplete="cc-number" required>
+          </div>
+          <div style="display:flex; gap:.75rem;">
+            <div style="flex:1; display:grid; gap:.25rem;">
+              <label for="cardExp">Expiration (MM/AA)</label>
+              <input type="text" id="cardExp" inputmode="numeric" maxlength="5" placeholder="MM/AA" autocomplete="cc-exp" required>
+            </div>
+            <div style="width:120px; display:grid; gap:.25rem;">
+              <label for="cardCvc">CVC</label>
+              <input type="text" id="cardCvc" inputmode="numeric" maxlength="4" placeholder="CVC" autocomplete="cc-csc" required>
+            </div>
+          </div>
+        </div>
+        <button class="primary-button btn" id="payBtn">Payer</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      const feeEl = document.getElementById('deliveryFee');
+      const tvaEl = document.getElementById('sumTva');
+      const feesEl = document.getElementById('sumFees');
+      const ttcEl = document.getElementById('sumTtc');
+      const sel = document.getElementById('deliverySelect');
+      const payBtn = document.getElementById('payBtn');
+      const cardBox = document.getElementById('cardFields');
+      const cardName = document.getElementById('cardName');
+      const cardNumber = document.getElementById('cardNumber');
+      const cardExp = document.getElementById('cardExp');
+      const cardCvc = document.getElementById('cardCvc');
+      function compute(mode){
+        let fees = 0;
+        const count = Number(localStorage.getItem('cartCount')||'0');
+        if (mode === 'pickup') fees = 0;
+        else if (mode === 'express') fees = count > 0 ? 3500 : 0;
+        else fees = count > 0 ? 1500 : 0;
+        const sub = Math.max(0, Number(localStorage.getItem('cartTotalCFA')||'0'));
+        const tva = Math.round(sub * 0.18);
+        const ttc = sub + tva + fees;
+        feeEl.textContent = `${fees} CFA`;
+        feesEl.textContent = `${fees} CFA`;
+        tvaEl.textContent = `${tva} CFA`;
+        ttcEl.textContent = `${ttc} CFA`;
+      }
+      function selectedMethod(){
+        return document.querySelector('input[name="payMethod"]:checked')?.value || 'card';
+      }
+      function togglePayFields(){
+        const method = selectedMethod();
+        cardBox.style.display = method === 'card' ? 'grid' : 'none';
+        setCardRequired(method === 'card');
+      }
+      function setCardRequired(req){
+        [cardName, cardNumber, cardExp, cardCvc].forEach(el => { if (el) el.required = req; });
+      }
+      function formatCardNumber(v){
+        return v.replace(/\D+/g,'').replace(/(\d{4})(?=\d)/g,'$1 ').trim().slice(0,19);
+      }
+      function formatExp(v){
+        const d = v.replace(/\D+/g,'').slice(0,4);
+        if (d.length <= 2) return d;
+        return d.slice(0,2) + '/' + d.slice(2);
+      }
+      function luhnCheck(number){
+        const s = number.replace(/\D+/g,'');
+        let sum = 0, dbl = false;
+        for (let i = s.length - 1; i >= 0; i--) {
+          let d = parseInt(s[i],10);
+          if (dbl) { d *= 2; if (d > 9) d -= 9; }
+          sum += d; dbl = !dbl;
+        }
+        return s.length >= 13 && s.length <= 19 && (sum % 10) === 0;
+      }
+      function validExpiry(mmYY){
+        if (!/^\d{2}\/\d{2}$/.test(mmYY)) return false;
+        const mm = parseInt(mmYY.slice(0,2),10);
+        const yy = 2000 + parseInt(mmYY.slice(3),10);
+        if (mm < 1 || mm > 12) return false;
+        const now = new Date();
+        const endOfMonth = new Date(yy, mm, 0); // last day of month
+        return endOfMonth >= new Date(now.getFullYear(), now.getMonth(), 1);
+      }
+      cardNumber.addEventListener('input',()=>{ cardNumber.value = formatCardNumber(cardNumber.value); });
+      cardExp.addEventListener('input',()=>{ cardExp.value = formatExp(cardExp.value); });
+      document.addEventListener('change', (e)=>{
+        if (e.target && e.target.name === 'payMethod') togglePayFields();
+      });
+      const saved = localStorage.getItem('deliveryMode');
+      if (saved) sel.value = saved;
+      compute(sel.value);
+      sel.addEventListener('change', function(){
+        localStorage.setItem('deliveryMode', sel.value);
+        compute(sel.value);
+      });
+      function incPurchase(){
+        try{
+          const user = JSON.parse(localStorage.getItem('user')||'null');
+          const email = user?.email || 'guest';
+          const key = `purchaseCount::${email}`;
+          const cur = Math.max(0, Number(localStorage.getItem(key)||'0'));
+          localStorage.setItem(key, String(cur+1));
+        }catch{}
+      }
+      payBtn.addEventListener('click', function(){
+        const method = selectedMethod();
+        if (method === 'card') {
+          const num = cardNumber.value.replace(/\s+/g,'');
+          const exp = cardExp.value;
+          const cvc = cardCvc.value.trim();
+          if (!cardName.value.trim()) { alert('Veuillez saisir le nom sur la carte.'); return; }
+          if (!luhnCheck(num)) { alert('Numéro de carte invalide.'); return; }
+          if (!validExpiry(exp)) { alert('Expiration invalide (MM/AA) ou carte expirée.'); return; }
+          if (!/^\d{3,4}$/.test(cvc)) { alert('CVC invalide.'); return; }
+          incPurchase();
+          alert('Paiement par carte réussi.');
+          return;
+        }
+        incPurchase();
+        alert('Paiement par opérateur mobile confirmé.');
+      });
+      togglePayFields();
+    })();
+  </script>
+</body>
+</html>

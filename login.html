@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - EA_SPORT</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+</head>
+<body>
+  <header class="simple-header">
+    <div class="container flexitem" style="justify-content: space-between; gap: 1rem;">
+      <a class="logo" href="index.html"><span class="circle"></span>.store</a>
+      <nav>
+        <ul class="flexitem second-links" style="gap: 1rem;">
+          <li><a href="index.html" data-i18n="home">Accueil</a></li>
+          <li><a href="catalog.html" data-i18n="shop">Catalogue</a></li>
+          <li><a href="user.html" data-i18n="account">Mon Compte</a></li>
+        </ul>
+      </nav>
+      <div class="selectors">
+        <select data-select-currency>
+          <option value="CFA">CFA</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+        <select data-select-lang>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-bg" style="background-image: url('EA_tof/s-l400.jpg');">
+      <div class="auth-overlay">
+        <form id="loginForm" class="auth-card" onsubmit="loginUser(event)">
+          <h2 data-i18n="formTitle">Connexion</h2>
+          <label for="email" data-i18n="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="email@exemple.com" required>
+
+          <label for="password" data-i18n="password">Mot de passe</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+          <button class="primary-button btn" type="submit" data-i18n="submit">Se connecter</button>
+          
+          <p class="auth-link">
+            <span data-i18n="noAccount">Pas encore de compte ?</span>
+            <a href="#" onclick="showRegisterForm()" data-i18n="registerLink">Créer un compte</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Fonction pour générer un token CSRF
+    function getCsrfToken() {
+      let token = localStorage.getItem('csrf_token');
+      if (!token) {
+        token = Array.from(crypto.getRandomValues(new Uint8Array(32)))
+          .map(b => b.toString(16).padStart(2, '0')).join('');
+        localStorage.setItem('csrf_token', token);
+      }
+      return token;
+    }
+
+    // Fonction pour nettoyer le localStorage en cas de déconnexion
+    function clearAuthData() {
+      localStorage.removeItem('user');
+      localStorage.removeItem('auth');
+      localStorage.removeItem('last_auth_attempt');
+      localStorage.removeItem('login_attempts');
+      localStorage.removeItem('csrf_token');
+    }
+
+    // Vérifier si l'utilisateur est déjà connecté
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = localStorage.getItem('user');
+      if (user) {
+        // Vérifier si la session est toujours valide côté serveur
+        checkSession();
+      }
+    });
+
+    async function checkSession() {
+      try {
+        const response = await fetch('session_check.php');
+        if (!response.ok) {
+          clearAuthData();
+        }
+      } catch (error) {
+        console.error('Erreur de vérification de session:', error);
+      }
+    }
+
+    async function loginUser(event) {
+      event.preventDefault();
+      
+      // Limiter les tentatives de connexion
+      const now = Date.now();
+      const lastAttempt = localStorage.getItem('last_auth_attempt') || 0;
+      const loginAttempts = parseInt(localStorage.getItem('login_attempts') || '0');
+      
+      if (loginAttempts >= 5) {
+        const waitTime = Math.ceil((lastAttempt + (5 * 60 * 1000) - now) / 1000 / 60);
+        if (waitTime > 0) {
+          alert(`Trop de tentatives de connexion. Veuillez réessayer dans ${waitTime} minutes.`);
+          return;
+        } else {
+          localStorage.setItem('login_attempts', '0');
+        }
+      }
+      
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      
+      // Validation basique côté client
+      if (!email || !password) {
+        alert('Veuillez remplir tous les champs');
+        return;
+      }
+      
+      try {
+        const csrfToken = getCsrfToken();
+        const response = await fetch('db_connection.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+          },
+          body: JSON.stringify({
+            action: 'login',
+            email: email,
+            mot_de_passe: password,
+            csrf_token: csrfToken
+          })
+        });
+
+        const result = await response.json();
+        
+        if (response.ok) {
+          // Formater les données utilisateur selon les champs du formulaire
+          const userInfo = {
+            id: result.id_client || result.id,
+            email: result.email,
+            nom: result.nom || '',
+            prenom: result.prenom || '',
+            telephone: result.telephone || '',
+            ville: result.ville || '',
+            quartier: result.quartier || ''
+          };
+          
+          // Stocker avec une date d'expiration (1 jour)
+          const authData = {
+            user: userInfo,
+            expires: Date.now() + (24 * 60 * 60 * 1000) // 24 heures
+          };
+          
+          localStorage.setItem('user', JSON.stringify(userInfo));
+          localStorage.setItem('auth', JSON.stringify(authData));
+          
+          // Rediriger vers la page utilisateur
+          window.location.href = 'user.html';
+        } else {
+          alert(result.message || 'Email ou mot de passe incorrect');
+        }
+      } catch (error) {
+        console.error('Erreur:', error);
+        alert('Une erreur est survenue lors de la connexion');
+      }
+    }
+    
+    function showRegisterForm() {
+      // Créer dynamiquement un formulaire d'inscription
+      const form = document.createElement('form');
+      form.id = "registerForm";
+      form.className = 'auth-card';
+      form.onsubmit = registerUser;
+      form.innerHTML = `
+        <h2>Créer un compte</h2>
+        <label>Nom</label>
+        <input type="text" name="nom" required>
+        
+        <label>Prénom</label>
+        <input type="text" name="prenom" required>
+        
+        <label>Email</label>
+        <input type="email" name="email" required>
+        
+        <label>Mot de passe</label>
+        <input type="password" name="password" required>
+        
+        <label>Confirmer le mot de passe</label>
+        <input type="password" name="confirmPassword" required>
+        
+        <label>Téléphone</label>
+        <input type="tel" name="telephone" required>
+        
+        <label>Quartier</label>
+        <input type="text" name="quartier" required>
+        
+        <label>Ville</label>
+        <input type="text" name="ville" required>
+        
+        <button type="submit" class="primary-button btn">S'inscrire</button>
+        
+        <p class="auth-link">
+          <span>Déjà un compte ?</span>
+          <a href="#" onclick="showLoginForm()">Se connecter</a>
+        </p>
+      `;
+      
+      document.querySelector('.auth-overlay').innerHTML = '';
+      document.querySelector('.auth-overlay').appendChild(form);
+    }
+    
+    function showLoginForm() {
+      // Recharger la page pour afficher le formulaire de connexion
+      window.location.reload();
+    }
+    
+    // Fonction pour valider la force du mot de passe
+    function validatePassword(password) {
+      const minLength = 8;
+      const hasUpperCase = /[A-Z]/.test(password);
+      const hasLowerCase = /[a-z]/.test(password);
+      const hasNumbers = /\d/.test(password);
+      const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+      
+      if (password.length < minLength) {
+        return 'Le mot de passe doit contenir au moins 8 caractères';
+      }
+      if (!hasUpperCase || !hasLowerCase) {
+        return 'Le mot de passe doit contenir des majuscules et des minuscules';
+      }
+      if (!hasNumbers) {
+        return 'Le mot de passe doit contenir au moins un chiffre';
+      }
+      if (!hasSpecial) {
+        return 'Le mot de passe doit contenir au moins un caractère spécial';
+      }
+      return null;
+    }
+
+    async function registerUser(event) {
+      event.preventDefault();
+      
+      const form = event.target;
+      const formData = new FormData(form);
+      const password = formData.get('password');
+      const confirmPassword = formData.get('confirmPassword');
+
+      // Validation côté client
+      if (password !== confirmPassword) {
+        alert('Les mots de passe ne correspondent pas');
+        return;
+      }
+
+      const passwordError = validatePassword(password);
+      if (passwordError) {
+        alert(passwordError);
+        return;
+      }
+
+      // Vérification de l'email
+      const email = formData.get('email').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Veuillez entrer une adresse email valide');
+        return;
+      }
+
+try {
+        const csrfToken = getCsrfToken();
+        const formUserData = {
+          email: email,
+          mot_de_passe: password,
+          nom: formData.get('nom').trim(),
+          prenom: formData.get('prenom').trim(),
+          telephone: formData.get('telephone').trim(),
+          ville: formData.get('ville').trim(),
+          quartier: formData.get('quartier').trim(),
+          csrf_token: csrfToken
+        };
+        
+        console.log('Envoi des données au serveur:', userData);
+        
+        const response = await fetch('db_connection.php?action=register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+          },
+          body: JSON.stringify(formUserData)
+        });
+
+        const result = await response.json().catch(error => {
+          console.error('Erreur lors de la lecture de la réponse:', error);
+          throw new Error('Réponse invalide du serveur');
+        });
+
+        console.log('Réponse du serveur:', result);
+
+        if (!response.ok) {
+          const errorMsg = result.message || `Erreur ${response.status} lors de l'inscription`;
+          console.error('Erreur serveur:', errorMsg);
+          alert(errorMsg);
+          return;
+        }
+
+        // Stockage sécurisé des informations utilisateur
+        const userData = result.user || result;
+        
+        // Création de l'objet utilisateur avec les champs du formulaire
+        const userInfo = {
+          id: userData.id_client || userData.id,
+          email: userData.email,
+          nom: userData.nom || '',
+          prenom: userData.prenom || '',
+          telephone: userData.telephone || '',
+          ville: userData.ville || '',
+          quartier: userData.quartier || ''
+        };
+        
+        console.log('Informations utilisateur à enregistrer:', userInfo);
+        
+        // Si on a un nom complet, on le divise en prénom et nom
+        if (userData.name && !userData.nom) {
+          const nameParts = userData.name.split(' ');
+          userInfo.prenom = nameParts[0] || '';
+          userInfo.nom = nameParts.slice(1).join(' ') || '';
+        }
+        
+        // Stocker avec une date d'expiration (1 jour)
+        const authData = {
+          user: userInfo,
+          expires: Date.now() + (24 * 60 * 60 * 1000) // 24 heures
+        };
+        
+        localStorage.setItem('user', JSON.stringify(userInfo));
+        localStorage.setItem('auth', JSON.stringify(authData));
+        
+        // Réinitialiser le compteur de tentatives
+        localStorage.removeItem('login_attempts');
+        
+        // Redirection sécurisée
+        if (window.location.hostname === 'localhost' || window.location.protocol === 'https:') {
+          window.location.href = 'user.html';
+        } else {
+          window.location.href = 'https://' + window.location.host + '/user.html';
+        }
+
+      } catch (error) {
+        console.error('Erreur:', error);
+        // Ne pas révéler d'informations sensibles dans les messages d'erreur
+        alert('Une erreur est survenue. Veuillez réessayer plus tard.');
+        
+        // Enregistrer l'échec de tentative
+        const loginAttempts = parseInt(localStorage.getItem('login_attempts') || '0') + 1;
+        localStorage.setItem('login_attempts', loginAttempts.toString());
+        localStorage.setItem('last_auth_attempt', Date.now().toString());
+        
+        if (loginAttempts >= 3) {
+          alert(`Attention : ${loginAttempts} tentatives échouées. Après 5 échecs, votre compte sera temporairement bloqué.`);
+        }
+      }
+    }
+  </script>
+  
+  <script src="script.js"></script>
+</body>
+</html>

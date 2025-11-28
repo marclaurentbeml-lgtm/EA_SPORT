@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilan des Achats - EA_SPORT</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    body{background:#0a0f1a;color:#e5e7eb}
+    .container.narrow{max-width:900px;margin:0 auto;padding:2rem 1rem}
+    .card{background:#111827;border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:1rem;margin:.75rem 0}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .stat{background:#0f172a;border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:1rem}
+    .stat h3{margin-bottom:.35rem}
+  </style>
+</head>
+<body>
+  <header class="simple-header">
+    <div class="container flexitem" style="justify-content: space-between; gap: 1rem;">
+      <a class="logo" href="index.html"><span class="circle"></span>.store</a>
+      <nav>
+        <ul class="flexitem second-links" style="gap: 1rem;">
+          <li><a href="index.html">Maison</a></li>
+          <li><a href="catalog.html">Catalogue</a></li>
+          <li><a href="tracking.html">Suivi Des Commandes</a></li>
+        </ul>
+      </nav>
+      <div class="selectors">
+        <select data-select-currency>
+          <option value="CFA">CFA</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+        <select data-select-lang>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <h1>Bilan</h1>
+    <div class="card">
+      <div class="stats">
+        <div class="stat">
+          <h3>Connexions</h3>
+          <div id="statLogins">0</div>
+        </div>
+        <div class="stat">
+          <h3>Achats</h3>
+          <div id="statPurchases">0</div>
+        </div>
+        <div class="stat">
+          <h3>Articles au panier</h3>
+          <div id="statCartCount">0</div>
+        </div>
+        <div class="stat">
+          <h3>Total panier (CFA)</h3>
+          <div id="statCartTotal">0</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      function pickUser(){ try { return JSON.parse(localStorage.getItem('user')||'null'); } catch { return null; } }
+      const user = pickUser();
+      const email = user?.email || 'guest';
+      const logins = Number(localStorage.getItem('loginCount::'+email)||'0');
+      const purchases = Number(localStorage.getItem('purchaseCount::'+email)||'0');
+      const cartCount = Number(localStorage.getItem('cartCount')||'0');
+      const cartTotalCFA = Number(localStorage.getItem('cartTotalCFA')||'0');
+      document.getElementById('statLogins').textContent = String(logins);
+      document.getElementById('statPurchases').textContent = String(purchases);
+      document.getElementById('statCartCount').textContent = String(cartCount);
+      document.getElementById('statCartTotal').textContent = String(cartTotalCFA);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Compte - EA_SPORT</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    body{background: radial-gradient(1200px 600px at 10% -10%, #0b1220 10%, transparent), radial-gradient(1000px 600px at 110% 10%, #111a2b 10%, transparent), #0a0f1a; color:#e5e7eb}
+    .container.narrow{max-width:640px;margin:0 auto}
+    .glow-wrap{position:relative; padding:2px; border-radius:14px; margin: 0 auto}
+    .glow-wrap::before{content:""; position:absolute; inset:-2px; border-radius:16px; background:conic-gradient(from 0deg, #6366f1, #22d3ee, #84cc16, #f59e0b, #ef4444, #6366f1); filter:blur(8px); animation:spin 6s linear infinite; opacity:.85}
+    .glow-wrap::after{content:""; position:absolute; inset:2px; border-radius:12px; background:#0f172a; z-index:0}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .auth-card{display:grid;gap:.75rem;padding:1.25rem;border:1px solid rgba(148,163,184,.2);border-radius:12px;background:#111827 !important;color:#e5e7eb !important;position:relative;z-index:1}
+    .auth-card h2{margin-bottom:.25rem;color:#e5e7eb !important}
+    .auth-card label{color:#cbd5e1 !important}
+    .auth-card input{height:44px;border:1px solid #334155 !important;border-radius:8px;padding:0 .75rem;background:#0b1220 !important;color:#e5e7eb !important}
+    .auth-card input::placeholder{color:#94a3b8 !important}
+    .primary-button.btn{min-height:42px;border-radius:8px;background:#6366f1}
+  </style>
+</head>
+<body>
+  <header class="simple-header">
+    <div class="container flexitem" style="justify-content: space-between; gap: 1rem;">
+      <a class="logo" href="index.html"><span class="circle"></span>.store</a>
+      <nav>
+        <ul class="flexitem second-links" style="gap: 1rem;">
+          <li><a href="index.html" data-i18n="home">Accueil</a></li>
+          <li><a href="catalog.html" data-i18n="shop">Catalogue</a></li>
+          <li><a href="login.html" data-i18n="login">Se connecter</a></li>
+        </ul>
+      </nav>
+      <div class="selectors">
+        <select data-select-currency>
+          <option value="CFA">CFA</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+        <select data-select-lang>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container narrow" style="padding: 2rem 1rem;">
+    <div class="glow-wrap">
+      <form class="auth-card">
+      <h2>Créer un compte</h2>
+      <label for="name">Nom complet</label>
+      <input type="text" id="name" name="name" placeholder="Votre nom" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="email@exemple.com" required>
+
+      <label for="password">Mot de passe</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+      <label for="city">Ville</label>
+      <input type="text" id="city" name="city" placeholder="Ex: Douala" required>
+
+      <label for="phone">Numéro de téléphone</label>
+      <input type="tel" id="phone" name="phone" inputmode="tel" placeholder="Ex: 690000000" required>
+
+      <label for="district">Quartier</label>
+      <input type="text" id="district" name="district" placeholder="Ex: Akwa" required>
+
+      <button class="primary-button btn" type="submit">Créer mon compte</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
